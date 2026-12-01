@@ -33,11 +33,10 @@ class SkipListSet:
         path = [self.head] * MAX_LEVEL
         node = self.head
         for level in reversed(range(MAX_LEVEL)):
-            while (after := node.next[level]) is not None and (
-                after.score,
-                after.member,
-            ) < (score, member):
+            after = node.next[level]
+            while after is not None and (after.score, after.member) < (score, member):
                 node = after
+                after = node.next[level]
             path[level] = node
         return path
 
@@ -49,9 +48,10 @@ class SkipListSet:
         while level < MAX_LEVEL and random.random() < 0.5:
             level += 1
         node = _Node(score, member, level)
-        for index, before in enumerate(self._path(score, member)[:level]):
-            node.next[index] = before.next[index]
-            before.next[index] = node
+        path = self._path(score, member)
+        for index in range(level):
+            node.next[index] = path[index].next[index]
+            path[index].next[index] = node
         return is_new
 
     def score(self, member: str) -> float | None:

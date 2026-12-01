@@ -16,7 +16,8 @@ class LRU:
     def touch(self, key: str) -> None:
         """키를 가장 최근에 쓴 것으로 표시하고 없던 키면 새로 등록한다."""
         self.remove(key)
-        self.nodes.set(key, self.order.push_front(key))
+        node = self.order.push_front(key)
+        self.nodes.set(key, node)
 
     def evict(self) -> str | None:
         """가장 오래 쓰지 않은 키를 빼서 돌려준다."""

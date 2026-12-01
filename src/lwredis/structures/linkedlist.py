@@ -29,7 +29,8 @@ class DoublyLinkedList:
     def _insert_after(self, prev: Node, value: object) -> Node:
         """prev 노드 바로 뒤에 값을 넣고 만든 노드를 돌려준다."""
         node = Node(value)
-        node.prev, node.next = prev, prev.next
+        node.prev = prev
+        node.next = prev.next
         prev.next.prev = node
         prev.next = node
         self.size += 1

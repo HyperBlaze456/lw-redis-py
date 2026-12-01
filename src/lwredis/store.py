@@ -56,4 +56,5 @@ class Store:
             return
         self.lru.touch(key)
         if len(self.lru) > self.lru.capacity:
-            self.delete(self.lru.evict())
+            oldest = self.lru.evict()
+            self.delete(oldest)
